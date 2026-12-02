@@ -1,4 +1,5 @@
 {
   "name": "MiniJ",
-  "homeassistant": "2026.10.4"
+  "homeassistant": "2026.10.4",
+  "country": "CN"
 }

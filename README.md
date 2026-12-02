@@ -6,7 +6,7 @@
 （内部型号 `minij.washer.x68`）完成本轮登录、监测和主要控制验收。
 通过小吉账号接入，无需在日常使用时运行 APK 或模拟器。
 
-**监测、控制与卡片测试版：0.5.0b1**；稳定渠道仍为仅含早期监测功能的 0.1.1。
+**监测、控制与卡片测试版：0.5.0b2**；稳定渠道仍为仅含早期监测功能的 0.1.1。
 控制功能请安装测试版，实际下载以 [GitHub Releases](https://github.com/ajaxjiang96/ha-minij/releases) 为准。
 仓库文档优先使用简体中文，HA 界面跟随用户语言，提供简体中文和英文。
 
@@ -40,10 +40,16 @@
 
 ## 安装
 
-推荐按照 [HACS 自定义仓库指南](docs/hacs-installation.md)安装和更新。
-在 HACS 启用**显示测试版 / beta**，选择 `v0.5.0b1` 体验监测、控制与配套卡片；
-仅选择稳定渠道将得到早期监测版 `v0.1.1`。
-以下是手动安装方式：
+<!-- ha-marketplace:exclude-start -->
+[![在 Home Assistant Marketplace 打开 MiniJ](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ajaxjiang96&repository=ha-minij&category=integration)
+
+Home Assistant 2026.11 起，可在 **设置 → Marketplace** 安装 MiniJ。Home Assistant 2026.10.4 用户可通过 HACS 安装。
+见 [Marketplace 与 HACS 安装和更新指南](docs/hacs-installation.md)。
+<!-- ha-marketplace:exclude-end -->
+
+默认稳定渠道提供早期监测版 `v0.1.1`。要体验控制、卡片与通知蓝图，请选择 `v0.5.0b2` 测试版。
+
+### 手动安装
 
 需要 **Home Assistant 2026.10.4 或更新版本**。
 
@@ -67,8 +73,7 @@
 详见[登录验证指南](docs/sms-acceptance.md)和[认证证据](docs/authentication.md)。
 
 源码：[ajaxjiang96/ha-minij](https://github.com/ajaxjiang96/ha-minij)。
-HACS 自定义仓库无需等待默认列表收录。
-各版本范围见[0.5.0b1 发布说明](docs/releases/0.5.0b1.md)与[支持政策](docs/support.md)。
+各版本范围见[0.5.0b2 发布说明](docs/releases/0.5.0b2.md)与[支持政策](docs/support.md)。
 
 ## 使用控制
 
@@ -77,19 +82,19 @@ HACS 自定义仓库无需等待默认列表收录。
 重载后草稿清空并使用云端目录初值；切换程序会清空参数草稿并读取新程序选项。
 “运行中·…”参数是独立入口，绑定设备实际运行程序并立即提交，不修改待启动草稿。
 自动化和 AI Agent 可用 `minij.start_program` 一次传入程序与参数，不依赖这些下拉框草稿。
-未提供的参数仍使用云端当前值，避免烘干沿用时必须明确选择“无烘干”。见[统一启动动作](docs/start-program-action.md)（当前源码，尚未发布）。
+未提供的参数仍使用云端当前值，避免烘干沿用时必须明确选择“无烘干”。见[统一启动动作](docs/start-program-action.md)。
 只唤醒机器则按“唤醒（实验）”。
 
 暂停和继续每次读取实际运行程序，不使用待启动草稿；“停止／关机（实验）”会尝试结束当前程序并关机。
 所有控制只发送一次，不自动唤醒或重发，也不把云端接受直接显示为机器已执行。
 状态由后续云端读取更新，可能稍有延迟。完成测试后先下载诊断，再重启或重载；命令台账不跨重载保存。
 
-当前源码新增待启动参数草稿与批量启动提交，尚未发布；其组合执行及默认值是否持久保存仍待真实设备确认。
+待启动参数草稿与批量启动提交在 0.5.0b2 提供；其组合执行及默认值是否持久保存仍待真实设备确认。
 详见[参数草稿指南](docs/pending-parameters.md)及[控制与参数指南](docs/local-controls-0.4.md)。
 
 ## 通知与仪表盘
 
-已发布的 0.5 通知蓝图与卡片可搭配 `0.4.0b5` 使用。当前源码卡片的参数草稿功能需与同分支后端一起安装；旧后端下这些入口显示为禁用：
+已发布的 0.5 通知蓝图与卡片可搭配 `0.4.0b5` 使用。0.5.0b2 卡片的参数草稿功能需与同版本后端一起安装；旧后端下这些入口显示为禁用：
 
 - [完成与故障通知蓝图](docs/automations.md)：在 HA 界面选择洗衣机、消息类型和通知动作，默认创建 HA 内部通知，也可配置手机推送。
 - [MiniJ 自定义卡片](docs/dashboard.md)：水滴形 SVG 线稿、深浅主题、动态控制与参数面板；安装独立 JS 资源后，在可视化编辑器选择洗衣机即可。
@@ -98,7 +103,7 @@ HACS 自定义仓库无需等待默认列表收录。
 
 *卡片交互演示，使用合成数据；实际状态与参数取决于设备。*
 
-蓝图和卡片需自行导入/安装，不会随 HACS 后端更新自动启用。卡片的 HA 编辑预览禁用设备写入，保存后由用户主动操作。
+蓝图和卡片需自行导入/安装，不会随 Marketplace 或 HACS 后端更新自动启用。卡片的 HA 编辑预览禁用设备写入，保存后由用户主动操作。
 
 ## 当前限制
 
