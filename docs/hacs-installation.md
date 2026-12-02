@@ -1,9 +1,16 @@
-# 通过 HACS 安装和更新
+# 通过 Marketplace 或 HACS 安装和更新
 
-需要已安装 HACS、Home Assistant 2026.10.4+，以及绑定设备的小吉账号。
-仓库是非官方云端监测与控制集成，通过**自定义仓库**安装，不属于默认列表。
+需要 Home Assistant 2026.10.4+ 以及绑定设备的小吉账号。
 
-## 添加仓库
+## Home Assistant 2026.11 及更新版本
+
+1. 在 **设置 → Marketplace** 搜索 **MiniJ**。如果搜索不到，可[在自己的 Marketplace 打开 MiniJ 仓库](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ajaxjiang96&repository=ha-minij&category=integration)，按提示添加自定义仓库。
+2. 安装 MiniJ。默认的 `v0.1.1` 支持监测。如需控制功能，从仓库菜单选择 `v0.5.0b2` 测试版，并启用 **预发布 / Pre-release** 开关以接收后续测试版。添加自定义仓库时，如界面提示连接 GitHub，请按提示完成。
+3. 进入 **设置 → 设备与服务 → 添加集成 → MiniJ**，选择登录方式。更新已有集成后，按 Home Assistant 的提示重启。
+
+[Home Assistant Marketplace 发布与更新说明](https://contributors.home-assistant.io/marketplace/guides/releases/)
+
+## Home Assistant 2026.10.4 的 HACS 安装
 
 1. 打开 HA 侧栏的 **HACS**。
 2. 右上角 **⋮ → 自定义仓库**，仓库填写
@@ -11,7 +18,7 @@
 3. 搜索 **MiniJ**，打开仓库详情并选择下载。
 4. 通常选择 GitHub Releases 已实际发布的最新稳定版本。仅体验测试版时，
    在下载/重新下载界面启用**显示测试版 / beta**，
-   选择 `v0.5.0b1` 等已发布版本。不同 HACS 版本的文字可能略有不同。
+   选择 `v0.5.0b2` 等已发布版本。不同 HACS 版本的文字可能略有不同。
    如果尚未发布版本，HACS 可读取默认分支；不要把计划版本误认为已发布。
 5. 重启 HA，进入 **设置 → 设备与服务 → 添加集成 → MiniJ**，按提示登录。
 
@@ -72,5 +79,5 @@
 
 ## 0.5 自定义卡片与通知蓝图
 
-HACS 的 Integration 更新只安装后端。卡片请按[前端资源指南](dashboard.md)单独安装发布页的 `minij-card.js`，
+Marketplace 或 HACS 的 Integration 更新只安装后端。卡片请按[前端资源指南](dashboard.md)单独安装发布页的 `minij-card.js`，
 通知请按[蓝图指南](automations.md)自行导入；不会随集成更新自动创建卡片或自动化。
