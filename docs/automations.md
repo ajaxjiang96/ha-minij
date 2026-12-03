@@ -12,9 +12,7 @@
 蓝图复用 `0.4.0b5` 已有事件，不需要升级集成或重启 HA；不会创建洗涤控制。
 
 1. 打开 **设置 → 自动化与场景 → 蓝图 → 导入蓝图**。
-   粘贴下方 GitHub 文件地址并预览、导入。PR 合并前，该 `main` 地址尚未包含新文件；
-   可先下载 PR 中的文件，放到 HA 配置目录的
-   `blueprints/automation/minij/device-notification.yaml`，再刷新蓝图列表。
+   粘贴下方 GitHub 文件地址，预览并导入。
 
    ```text
    https://github.com/ajaxjiang96/ha-minij/blob/main/blueprints/automation/minij/device-notification.yaml

@@ -1,7 +1,6 @@
 # 维护者版本发布流程
 
-当前发布准备为 `0.5.0b1`，标签应为 `v0.5.0b1`，保持测试版、非 latest。
-既有稳定版为 `0.1.1`，测试版发布不自动替换稳定渠道。
+版本标签应与 manifest 一致。测试版发布不自动替换稳定渠道。
 更新 manifest 只是准备工作，PR 合并不会自动发布；推送匹配标签才触发发布工作流。
 
 ## 发布前
@@ -17,8 +16,8 @@
 在已更新到目标主分支提交的检出目录中：
 
 ```sh
-git tag v0.5.0b1 <已审查的完整提交哈希>
-git push origin v0.5.0b1
+git tag v0.5.0 <已审查的完整提交哈希>
+git push origin v0.5.0
 ```
 
 这是实际发布动作，应在决定公开该版本时执行。
@@ -36,7 +35,7 @@ git push origin v0.5.0b1
 
 ## 两种下载方式
 
-HACS 默认读取仓库的 `custom_components/minij/`，用 Release 标签选择版本，
+Marketplace 与 HACS 默认读取仓库的 `custom_components/minij/`，用 Release 标签选择版本，
 无需额外的 `zip_release` 配置或第二种 ZIP 布局。
 附带的 `ha-minij-<版本>.zip` 面向手动安装，保留 `custom_components/minij/` 路径，
 直接解压到 HA 配置目录；不要把它当成 HACS 专用根目录压缩包。
@@ -49,7 +48,7 @@ HACS 默认读取仓库的 `custom_components/minij/`，用 Release 标签选择
 ## 发布后
 
 确认 Release 的稳定/预发布标志与版本一致、标签/提交正确，ZIP 与校验文件可下载，
-并在 HACS 版本选择中能找到对应版本。再记录真实安装结果，避免把 CI 通过说成 HACS 前端验收。
+并在 Marketplace 或 HACS 版本选择中确认对应版本。再记录真实安装结果，避免把 CI 通过说成 HACS 前端验收。
 
 ## 独立前端附件
 
