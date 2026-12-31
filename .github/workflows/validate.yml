@@ -79,8 +79,10 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      - name: Verify the bundled dashboard card
+        run: git diff --exit-code -- custom_components/minij/www/minij-card.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: minij-card
-          path: dist/minij-card.js
+          path: custom_components/minij/www/minij-card.js
           if-no-files-found: error

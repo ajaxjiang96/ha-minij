@@ -69,7 +69,6 @@
 [HACS 官方开关说明](https://www.hacs.xyz/docs/use/entities/switch/)说明该实体默认禁用，
 其开关状态决定更新实体是否考虑预发布版本。
 
-## 0.5 自定义卡片与通知蓝图
+## 自定义卡片与通知蓝图
 
-Marketplace 或 HACS 的 Integration 更新只安装后端。卡片请按[前端资源指南](dashboard.md)单独安装发布页的 `minij-card.js`，
-通知请按[蓝图指南](automations.md)自行导入；不会随集成更新自动创建卡片或自动化。
+当前源码将卡片随集成安装并自动加载。添加卡片或从旧资源升级时，请参阅[卡片指南](dashboard.md)。通知蓝图按[导入指南](automations.md)自行导入。

@@ -6,7 +6,11 @@ from unittest.mock import AsyncMock, patch
 
 import aiohttp
 import pytest
+from aiohttp.test_utils import TestClient, TestServer
 from homeassistant import loader
+from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, UrlManager
+from homeassistant.components.http.cors import setup_cors
+from homeassistant.components.http.server import HomeAssistantHTTP
 from homeassistant.config_entries import ConfigEntries, ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -49,6 +53,12 @@ async def hass(tmp_path):
     loader.async_setup(instance)
     instance.config_entries = ConfigEntries(instance, {})
     await instance.config_entries.async_initialize()
+    instance.http = HomeAssistantHTTP(
+        instance, None, None, None, ["127.0.0.1"], 0, [], "modern"
+    )
+    setup_cors(instance.http.app, [])
+    instance.data[DATA_EXTRA_MODULE_URL] = UrlManager(lambda *_: None, [])
+    instance.config.components.update(("frontend", "http"))
     dr.async_setup(instance)
     await dr.async_load(instance)
     await er.async_load(instance)
@@ -259,6 +269,37 @@ async def test_config_flow_entities_and_unload(hass, api):
     assert all(
         hass.states.get(entity_id).state == "unavailable" for entity_id in ids.values()
     )
+
+
+async def test_bundled_card_is_served_and_registered_for_loaded_accounts(hass, api):
+    card_url = "/minij/minij-card.js"
+    frontend = hass.data[DATA_EXTRA_MODULE_URL]
+    assert not frontend.urls
+    first = await configure(hass)
+    assert frontend.urls == {card_url}
+    api[0].return_value = {"userId": "second-account"}
+    second_device = deepcopy(DEVICE)
+    second_device["deviceId"] = "second-washer"
+    api[1].return_value = [second_device]
+    second = await configure(hass)
+    assert frontend.urls == {card_url}
+
+    async with TestClient(TestServer(hass.http.app)) as client:
+        response = await client.get(card_url)
+        assert response.status == 200
+        assert response.content_type in {"application/javascript", "text/javascript"}
+        bundle = Path(__file__).resolve().parents[1] / (
+            "custom_components/minij/www/minij-card.js"
+        )
+        assert await response.read() == bundle.read_bytes()
+
+    assert await hass.config_entries.async_unload(first.entry_id)
+    assert frontend.urls == {card_url}
+    assert await hass.config_entries.async_unload(second.entry_id)
+    assert not frontend.urls
+    assert await hass.config_entries.async_setup(second.entry_id)
+    assert frontend.urls == {card_url}
+    assert await hass.config_entries.async_unload(second.entry_id)
 
 
 async def test_shared_refresh_unknown_values_and_removed_device(hass, api):

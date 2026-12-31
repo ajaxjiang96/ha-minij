@@ -2,31 +2,24 @@
 
 `custom:minij-card` 是专用前端卡片：水滴形洗衣机 SVG 线稿、深浅主题、运行时滚筒动画、
 云端剩余时间、随状态变化的主按钮，以及可展开的程序/参数和设备设置。
-请搭配 MiniJ `0.5.1` 后端使用程序草稿与启动功能。
+程序草稿和启动功能适用于 V6-XNB。
 
 ![MiniJ 自定义卡片深浅主题](images/minij-card.png)
 
 *交互演示截图，数据为合成，不是实时机器状态。*
 
-## 安装前端资源
+## 添加卡片
 
-在 Marketplace 或 HACS 安装的 MiniJ 集成负责后端。卡片通过独立 JavaScript 资源加载。
+使用包含随包卡片的 MiniJ 版本时，添加集成后刷新 Home Assistant 页面，编辑仪表盘并添加 **MiniJ** 卡片。
+在可视化编辑器中选择洗衣机的**状态**实体。按需要填写名称和副标题，然后保存。
+Marketplace、HACS 和手动 ZIP 安装均会自动加载卡片。
 
-1. 在 [0.5.1 发布页](https://github.com/ajaxjiang96/ha-minij/releases/tag/v0.5.1)下载独立附件
-   [`minij-card.js`](https://github.com/ajaxjiang96/ha-minij/releases/download/v0.5.1/minij-card.js)，
-   需要时用同页 `SHA256SUMS` 核对。开发者也可运行 `npm ci && npm run build`，使用 `dist/minij-card.js`。
-2. 将这个文件复制到 HA 配置目录的 `www/minij-card.js`；没有 `www` 目录就创建它。
-3. 启用 HA 用户资料中的**高级模式**。打开 **设置 → 仪表盘 → ⋮ → 资源 → 添加资源**，
-   URL 填 `/local/minij-card.js?v=0.5.1`，类型选 **JavaScript 模块**。
-   若使用 YAML 模式仪表盘，在其 `resources` 配置中登记同一 URL 和 `type: module`。
-4. 刷新浏览器，编辑仪表盘并添加 **MiniJ** 卡片。在可视化编辑器中选择洗衣机的**状态**实体，
-   不要选择设备上报程序或阶段。卡片只列出 MiniJ 的枚举状态传感器。
-5. 按需要填写名称和副标题，并选择是否显示滚筒动画、剩余时间和设备设置，然后保存。
-   更新 JS 文件后同时更改资源 URL 中的版本查询值并刷新，避免旧浏览器缓存。
+从手动安装卡片的版本升级时，请在 **设置 → 仪表盘 → ⋮ → 资源** 移除旧的 `/local/minij-card.js` 条目。
+如果资源写在 YAML 中，请移除对应条目并重启 Home Assistant。刷新页面后，已有的 `custom:minij-card` 卡片会直接使用随包版本。
+[0.5.1 及更早版本的安装方式](https://github.com/ajaxjiang96/ha-minij/blob/v0.5.1/docs/dashboard.md)适用于仍在使用独立附件的用户。
 
-不需要更改 MiniJ manifest 版本或重启后端。卡片读取当前用户可访问的 HA 实体注册表，
-按所选设备的稳定唯一键发现实体；改名和区域前缀不影响匹配，也不会把另一台设备的控制混入。
-手动禁用的实体不展示；程序参数缺失或不可用时不提供对应可写值。
+卡片读取当前用户可访问的 HA 实体注册表，按设备的稳定唯一键发现实体。
+改名和区域前缀不影响匹配，手动禁用的实体不展示。
 
 ## 卡片编辑器与 YAML
 
