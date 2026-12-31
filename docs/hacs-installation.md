@@ -5,7 +5,7 @@
 ## Home Assistant 2026.11 及更新版本
 
 1. 在 **设置 → Marketplace** 搜索 **MiniJ**。如果搜索不到，可[在自己的 Marketplace 打开 MiniJ 仓库](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ajaxjiang96&repository=ha-minij&category=integration)，按提示添加自定义仓库。
-2. 安装 MiniJ。默认安装 `v0.5.0` 稳定版，提供监测与控制。添加自定义仓库时，如界面提示连接 GitHub，请按提示完成。
+2. 安装 MiniJ。默认安装 `v0.5.1` 稳定版。只有 V6-XNB 提供设备控制。添加自定义仓库时，如界面提示连接 GitHub，请按提示完成。
 3. 进入 **设置 → 设备与服务 → 添加集成 → MiniJ**，选择登录方式。更新已有集成后，按 Home Assistant 的提示重启。
 
 [Home Assistant Marketplace 发布与更新说明](https://contributors.home-assistant.io/marketplace/guides/releases/)
@@ -16,7 +16,7 @@
 2. 右上角 **⋮ → 自定义仓库**，仓库填写
    `https://github.com/ajaxjiang96/ha-minij`，类型选择 **集成 / Integration**，添加。
 3. 搜索 **MiniJ**，打开仓库详情并选择下载。
-4. 下载最新稳定版 `v0.5.0`。
+4. 下载最新稳定版 `v0.5.1`。
 5. 重启 HA，进入 **设置 → 设备与服务 → 添加集成 → MiniJ**，按提示登录。
 
 [在 HA 中打开本仓库](https://my.home-assistant.io/redirect/hacs_repository/?owner=ajaxjiang96&repository=ha-minij&category=integration)
