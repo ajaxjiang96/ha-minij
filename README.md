@@ -46,7 +46,7 @@ Home Assistant 2026.11 起，可在 **设置 → Marketplace** 安装 MiniJ。Ho
 见 [Marketplace 与 HACS 安装和更新指南](docs/hacs-installation.md)。
 <!-- ha-marketplace:exclude-end -->
 
-默认安装 `v0.5.1`。卡片与通知蓝图按[各自的指南](#通知与仪表盘)安装。
+默认安装 `v0.5.1`。卡片与通知蓝图见[使用指南](#通知与仪表盘)。
 
 ### 手动安装
 
@@ -96,13 +96,13 @@ Home Assistant 2026.11 起，可在 **设置 → Marketplace** 安装 MiniJ。Ho
 只有 V6-XNB 的卡片提供控制和待启动设置。
 
 - [完成与故障通知蓝图](docs/automations.md)：在 HA 界面选择洗衣机、消息类型和通知动作，默认创建 HA 内部通知，也可配置手机推送。
-- [MiniJ 自定义卡片](docs/dashboard.md)：水滴形 SVG 线稿、深浅主题、动态控制与参数面板；安装独立 JS 资源后，在可视化编辑器选择洗衣机即可。
+- [MiniJ 自定义卡片](docs/dashboard.md)：水滴形 SVG 线稿、深浅主题、动态控制与参数面板。当前源码随集成加载卡片，在仪表盘添加卡片后选择洗衣机即可。
 
 ![MiniJ 自定义卡片浅色和深色交互演示](docs/images/minij-card.png)
 
 *卡片交互演示，使用合成数据；实际状态与参数取决于设备。*
 
-蓝图和卡片需自行导入/安装，不会随 Marketplace 或 HACS 后端更新自动启用。卡片的 HA 编辑预览禁用设备写入，保存后由用户主动操作。
+通知蓝图需按需导入。卡片的 HA 编辑预览禁用设备写入，保存后由用户主动操作。
 
 ## 当前限制
 

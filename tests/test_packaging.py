@@ -37,6 +37,7 @@ def test_archive_installs_in_a_clean_homeassistant_directory(tmp_path):
             "translations/en.json",
             "translations/zh-Hans.json",
             "brand/icon.png",
+            "www/minij-card.js",
         ):
             assert f"custom_components/minij/{relative}" in names
         assert all(name.startswith("custom_components/minij/") for name in names)
@@ -58,7 +59,7 @@ def test_archive_installs_in_a_clean_homeassistant_directory(tmp_path):
             "-q",
             "tests/test_ha.py",
             "-k",
-            "test_config_flow_entities_and_unload",
+            "test_config_flow_entities_and_unload or test_bundled_card_is_served",
         ],
         cwd=tmp_path,
         env=env,

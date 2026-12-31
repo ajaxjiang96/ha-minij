@@ -4,7 +4,7 @@
   "version": "0.5.1",
   "type": "module",
   "scripts": {
-    "build": "esbuild frontend/src/minij-card.js --bundle --format=esm --target=es2022 --outfile=dist/minij-card.js",
+    "build": "esbuild frontend/src/minij-card.js --bundle --format=esm --target=es2022 --outfile=custom_components/minij/www/minij-card.js",
     "test": "node --test frontend/tests/*.test.js",
     "format:check": "prettier --check \"frontend/**/*.js\" frontend/demo.html package.json"
   },
