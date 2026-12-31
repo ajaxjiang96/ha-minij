@@ -1,6 +1,6 @@
 # 小吉 Home Assistant 完整集成路线图
 
-稳定渠道为 [`v0.5.0`](https://github.com/ajaxjiang96/ha-minij/releases/tag/v0.5.0)，覆盖监测、控制、仪表盘与通知。后续阶段为规划。
+稳定渠道为 [`v0.5.1`](https://github.com/ajaxjiang96/ha-minij/releases/tag/v0.5.1)，覆盖监测、控制、仪表盘与通知。后续阶段为规划。
 
 ## 已交付的能力
 

@@ -6,7 +6,7 @@
 （内部型号 `minij.washer.x68`）完成本轮登录、监测和主要控制验收。
 通过小吉账号接入，无需在日常使用时运行 APK 或模拟器。
 
-**稳定版 0.5.0** 提供监测、控制、仪表盘卡片与通知蓝图。详见 [GitHub Releases](https://github.com/ajaxjiang96/ha-minij/releases)。
+**稳定版 0.5.1** 提供监测、控制、仪表盘卡片与通知蓝图。详见 [GitHub Releases](https://github.com/ajaxjiang96/ha-minij/releases)。
 仓库文档优先使用简体中文，HA 界面跟随用户语言，提供简体中文和英文。
 
 ## 已支持的功能
@@ -46,7 +46,7 @@ Home Assistant 2026.11 起，可在 **设置 → Marketplace** 安装 MiniJ。Ho
 见 [Marketplace 与 HACS 安装和更新指南](docs/hacs-installation.md)。
 <!-- ha-marketplace:exclude-end -->
 
-默认安装 `v0.5.0`。卡片与通知蓝图按[各自的指南](#通知与仪表盘)安装。
+默认安装 `v0.5.1`。卡片与通知蓝图按[各自的指南](#通知与仪表盘)安装。
 
 ### 手动安装
 
@@ -72,7 +72,7 @@ Home Assistant 2026.11 起，可在 **设置 → Marketplace** 安装 MiniJ。Ho
 详见[登录验证指南](docs/sms-acceptance.md)和[认证证据](docs/authentication.md)。
 
 源码：[ajaxjiang96/ha-minij](https://github.com/ajaxjiang96/ha-minij)。
-各版本范围见[0.5.0 发布说明](docs/releases/0.5.0.md)与[支持政策](docs/support.md)。
+各版本范围见[0.5.1 发布说明](docs/releases/0.5.1.md)与[支持政策](docs/support.md)。
 
 ## 使用控制
 
@@ -93,7 +93,7 @@ Home Assistant 2026.11 起，可在 **设置 → Marketplace** 安装 MiniJ。Ho
 
 ## 通知与仪表盘
 
-0.5.0 卡片的参数草稿功能需要同版本后端。旧后端下这些入口显示为禁用。
+只有 V6-XNB 的卡片提供控制和待启动设置。
 
 - [完成与故障通知蓝图](docs/automations.md)：在 HA 界面选择洗衣机、消息类型和通知动作，默认创建 HA 内部通知，也可配置手机推送。
 - [MiniJ 自定义卡片](docs/dashboard.md)：水滴形 SVG 线稿、深浅主题、动态控制与参数面板；安装独立 JS 资源后，在可视化编辑器选择洗衣机即可。
