@@ -158,7 +158,7 @@ def wake_button(hass):  # noqa: F811
         client=SimpleNamespace(async_power_on=AsyncMock()),
         data={
             "synthetic-washer": {
-                "deviceModel": "future-model",
+                "deviceModel": "minij.washer.x68",
                 "firmwareVersion": "future-firmware",
                 "deviceCharacterMap": {
                     "current_status_alias": "working",

@@ -950,10 +950,15 @@ async def test_duration_lifecycle_and_unknown_model(hass, api):
     api[1].return_value = [device, second]
     await entry.runtime_data.async_refresh()
     await hass.async_block_till_done()
-    entities = er.async_get(hass).entities.values()
-    assert len([e for e in entities if e.platform == "minij"]) == 34
-    assert not any(
-        e.unique_id == "unsupported-model-device_program_remain_time" for e in entities
+    entities = [
+        entity
+        for entity in er.async_get(hass).entities.values()
+        if entity.platform == "minij"
+        and entity.unique_id.startswith("unsupported-model-device_")
+    ]
+    assert {entity.domain for entity in entities} == {"sensor", "binary_sensor"}
+    assert {entity.translation_key for entity in entities}.isdisjoint(
+        {"program_remain_time", "device_notification"}
     )
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
@@ -1260,7 +1265,6 @@ async def test_child_lock_enabled_by_default_and_verified_round_trip(hass, api):
     [
         ("firmwareVersion", "unverified-firmware"),
         ("wifiVersion", None),
-        ("deviceModel", "unknown-model"),
         ("bucketCode", "other-bucket"),
         ("cloud_control_authorization", "close"),
         ("cloud_control_authorization", None),
@@ -1279,7 +1283,7 @@ async def test_child_lock_does_not_impose_unverified_appliance_gates(
     await configure(hass)
     control_id = entity_ids(hass)["child_lock_control"]
     changed = deepcopy(DEVICE)
-    if field in ("firmwareVersion", "wifiVersion", "deviceModel", "bucketCode"):
+    if field in ("firmwareVersion", "wifiVersion", "bucketCode"):
         changed[field] = value
     else:
         changed["deviceCharacterMap"][field] = value
@@ -1533,7 +1537,6 @@ async def test_prompt_tone_does_not_impose_unverified_state_gates(hass, api, sta
     api[1].return_value[0].update(
         firmwareVersion="unverified-firmware",
         wifiVersion=None,
-        deviceModel="unknown-model",
         bucketCode="other-bucket",
     )
 

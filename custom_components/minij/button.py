@@ -10,7 +10,7 @@ from .api import MinijAuthError, MinijError, MinijRateLimitError
 from .cleaning import MinijCleaningControl, cleaning_coordinator
 from .const import DOMAIN
 from .coordinator import MinijCoordinator
-from .entity import MinijEntity
+from .entity import MinijControlEntity
 from .programs import (
     MinijProgramControl,
     MinijProgramCoordinator,
@@ -32,7 +32,7 @@ async def async_setup_entry(
 
     @callback
     def discover() -> None:
-        new_ids = parent.data.keys() - known
+        new_ids = parent.controllable_device_ids - known
         known.update(new_ids)
         entities = []
         for device_id in new_ids:
@@ -55,7 +55,7 @@ async def async_setup_entry(
     entry.async_on_unload(parent.async_add_listener(discover))
 
 
-class MinijDeviceCommandButton(MinijEntity, ButtonEntity):
+class MinijDeviceCommandButton(MinijControlEntity, ButtonEntity):
     """Share lifecycle checks and the device's program-command lock."""
 
     _attr_entity_registry_enabled_default = True

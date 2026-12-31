@@ -6,7 +6,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .coordinator import MinijCoordinator
-from .device import device_info
+from .device import device_info, supports_controls
 
 
 class MinijEntity(CoordinatorEntity[MinijCoordinator]):
@@ -39,3 +39,11 @@ class MinijEntity(CoordinatorEntity[MinijCoordinator]):
     def available(self) -> bool:
         """Require a successful cloud refresh and a still-bound device."""
         return super().available and self.device_id in self.coordinator.data
+
+
+class MinijControlEntity(MinijEntity):
+    """Keep control entities unavailable when a fresh report excludes the model."""
+
+    @property
+    def available(self) -> bool:
+        return super().available and supports_controls(self.device)
