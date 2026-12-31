@@ -24,7 +24,7 @@ body:
     attributes:
       label: 已观察的状态与行为
       description: >-
-        说明哪些字段已与 App 或机器对照。安装成功不代表全部能力已验证。
+        只读功能请写明与 App 或机器对照的字段。逐项记录从本 HA 集成触发的控制、云端响应及实际机器反应。第三方客户端的观察请注明。
     validations:
       required: true
   - type: textarea

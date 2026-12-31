@@ -14,7 +14,7 @@ from .api import MinijAuthError, MinijError, MinijRateLimitError
 from .cleaning import MinijCleaningControl, cleaning_coordinator
 from .const import DOMAIN
 from .coordinator import MinijCoordinator
-from .entity import MinijEntity
+from .entity import MinijControlEntity
 from .settings import MinijSettingCoordinator
 
 PARALLEL_UPDATES = 0
@@ -31,7 +31,7 @@ async def async_setup_entry(
 
     @callback
     def async_add_devices() -> None:
-        new_ids = coordinator.data.keys() - known
+        new_ids = coordinator.controllable_device_ids - known
         known.update(new_ids)
         async_add_entities(
             entity(coordinator, device_id)
@@ -43,14 +43,18 @@ async def async_setup_entry(
 
     @callback
     def discover_cleaning() -> None:
-        for device_id in coordinator.data.keys() - cleaning_known.keys():
+        for device_id in coordinator.controllable_device_ids - cleaning_known.keys():
             controls = cleaning_coordinator(coordinator, device_id)
             known_keys: set[str] = set()
             cleaning_known[device_id] = known_keys
 
             @callback
             def discover_switches(controls=controls, known_keys=known_keys) -> None:
-                if not controls.last_update_success or controls.data is None:
+                if (
+                    controls.device_id not in coordinator.controllable_device_ids
+                    or not controls.last_update_success
+                    or controls.data is None
+                ):
                     return
                 for key, value in (
                     ("cleaning_trusteeship", controls.data.trusteeship),
@@ -75,7 +79,7 @@ async def async_setup_entry(
     entry.async_on_unload(coordinator.async_add_listener(discover_cleaning))
 
 
-class MinijControlSwitch(MinijEntity, SwitchEntity):
+class MinijControlSwitch(MinijControlEntity, SwitchEntity):
     """Read actual state; never report a successful toggle from a cloud ACK alone."""
 
     _attr_entity_registry_enabled_default = True

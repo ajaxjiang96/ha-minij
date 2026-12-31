@@ -42,7 +42,7 @@ def cycle_context(hass):  # noqa: F811
         ),
         data={
             "synthetic-washer": {
-                "deviceModel": "future-model",
+                "deviceModel": "minij.washer.x68",
                 "firmwareVersion": "future-firmware",
                 "deviceCharacterMap": {
                     "current_status_alias": "future-state",

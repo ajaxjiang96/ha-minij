@@ -7,6 +7,11 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from .const import DOMAIN
 
 
+def supports_controls(device: dict[str, Any]) -> bool:
+    """Allow appliance controls on the validated V6-XNB model."""
+    return device.get("deviceModel") == "minij.washer.x68"
+
+
 def device_info(device_id: str, device: dict[str, Any]) -> DeviceInfo:
     """Keep registration and refresh metadata consistent without changing identity."""
     firmware = " ".join(

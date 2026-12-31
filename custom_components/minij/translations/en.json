@@ -229,7 +229,7 @@
       "fields": {
         "entity_id": {
           "name": "Start button",
-          "description": "Select the Start pending program button of one washer."
+          "description": "Select the Start pending program button of one V6-XNB washer."
         },
         "program": {
           "name": "Program name",

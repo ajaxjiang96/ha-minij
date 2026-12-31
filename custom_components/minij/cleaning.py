@@ -13,7 +13,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import MinijAuthError, MinijError, MinijRateLimitError
 from .const import DOMAIN
 from .coordinator import MinijCoordinator
-from .entity import MinijEntity
+from .entity import MinijControlEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -144,7 +144,7 @@ def cleaning_coordinator(
     return parent.cleaning_controls[device_id]
 
 
-class MinijCleaningControl(MinijEntity):
+class MinijCleaningControl(MinijControlEntity):
     """Fresh capability validation without imposing local machine-state gates."""
 
     def __init__(self, parent, device_id, controls, key) -> None:

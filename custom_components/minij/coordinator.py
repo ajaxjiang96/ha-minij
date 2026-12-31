@@ -13,7 +13,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import MinijAuthError, MinijClient, MinijError, MinijRateLimitError
 from .const import DOMAIN
-from .device import device_info
+from .device import device_info, supports_controls
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -37,6 +37,15 @@ class MinijCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         self.last_successful_refresh: datetime | None = None
         self.setting_reports: dict[str, dict[str, Any]] = {}
         self._retry_delay = 60
+
+    @property
+    def controllable_device_ids(self) -> set[str]:
+        """Return currently bound devices that support writes."""
+        return {
+            device_id
+            for device_id, device in self.data.items()
+            if supports_controls(device)
+        }
 
     async def _async_update_data(self) -> dict[str, dict[str, Any]]:
         """Fetch devices without issuing appliance commands."""

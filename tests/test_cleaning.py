@@ -41,7 +41,7 @@ async def controls(hass):  # noqa: F811
         client=client,
         data={
             "synthetic-washer": {
-                "deviceModel": "future-model",
+                "deviceModel": "minij.washer.x68",
                 "firmwareVersion": "future-firmware",
                 "deviceCharacterMap": {
                     "current_status_alias": "working",

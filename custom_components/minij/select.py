@@ -29,14 +29,18 @@ async def async_setup_entry(
 
     @callback
     def discover() -> None:
-        for device_id in parent.data.keys() - known_devices:
+        for device_id in parent.controllable_device_ids - known_devices:
             known_devices.add(device_id)
             controls = program_coordinator(parent, device_id)
             known: set[tuple[str, str]] = set()
 
             @callback
             def discover_parameters(controls=controls, known=known) -> None:
-                if not controls.last_update_success or controls.data is None:
+                if (
+                    controls.device_id not in parent.controllable_device_ids
+                    or not controls.last_update_success
+                    or controls.data is None
+                ):
                     return
                 entities = []
                 for context, parameters, entity_type in (
@@ -66,7 +70,7 @@ async def async_setup_entry(
 
     @callback
     def discover_cleaning() -> None:
-        for device_id in parent.data.keys() - cleaning_known:
+        for device_id in parent.controllable_device_ids - cleaning_known:
             controls = cleaning_coordinator(parent, device_id)
             cleaning_known.add(device_id)
             added: set[str] = set()
@@ -74,7 +78,8 @@ async def async_setup_entry(
             @callback
             def discover_threshold(controls=controls, added=added) -> None:
                 if (
-                    controls.last_update_success
+                    controls.device_id in parent.controllable_device_ids
+                    and controls.last_update_success
                     and controls.data is not None
                     and controls.data.options
                     and not added

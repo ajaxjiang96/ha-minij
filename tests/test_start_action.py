@@ -10,6 +10,7 @@ import pytest
 from homeassistant.core import Context
 from homeassistant.exceptions import HomeAssistantError, Unauthorized
 from test_homeassistant import (  # noqa: F401
+    DEVICE,
     api,
     configure,
     entity_ids,
@@ -339,7 +340,6 @@ async def test_omitted_parameters_use_cloud_values_not_ui_draft(start_button):  
 
 async def test_action_targets_exactly_one_of_multiple_washers(hass, api):  # noqa: F811
     from homeassistant.helpers import entity_registry as er
-    from test_homeassistant import DEVICE
 
     other = deepcopy(DEVICE)
     other["deviceId"] = "synthetic-other-washer"
@@ -364,3 +364,28 @@ async def test_action_targets_exactly_one_of_multiple_washers(hass, api):  # noq
         )
         MinijClient.async_start_program.assert_awaited_once()
         assert MinijClient.async_start_program.await_args.args[0] == device
+
+
+@pytest.mark.parametrize("reported_model", ["minij.pants.x1", None])
+async def test_stale_start_target_is_blocked_by_fresh_model(hass, api, reported_model):  # noqa: F811
+    entry, target = await prepare_action(hass)
+    device = deepcopy(DEVICE)
+    device["deviceModel"] = reported_model
+    api[1].return_value = [device]
+
+    data = {"entity_id": target, "program": "标准"}
+    with pytest.raises(HomeAssistantError) as error:
+        await hass.services.async_call("minij", "start_program", data, blocking=True)
+    assert error.value.translation_key == "control_read_failed"
+    await hass.async_block_till_done()
+    assert hass.states.get(target).state == "unavailable"
+
+    with pytest.raises(HomeAssistantError) as error:
+        await hass.services.async_call("minij", "start_program", data, blocking=True)
+    assert error.value.translation_key == "program_target_unavailable"
+    MinijClient.async_start_program.assert_not_awaited()
+    assert hass.states.get(entity_ids(hass)["current_status_alias"]).state == "resting"
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get(target).state == "unavailable"
+    MinijClient.async_start_program.assert_not_awaited()

@@ -229,7 +229,7 @@
       "fields": {
         "entity_id": {
           "name": "启动按钮",
-          "description": "选择一台洗衣机的“启动待选程序（实验）”按钮。"
+          "description": "选择一台 V6-XNB 洗衣机的“启动待选程序（实验）”按钮。"
         },
         "program": {
           "name": "程序名称",

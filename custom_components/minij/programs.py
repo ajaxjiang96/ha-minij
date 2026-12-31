@@ -17,7 +17,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import MinijAuthError, MinijError, MinijRateLimitError
 from .const import DOMAIN
 from .coordinator import MinijCoordinator
-from .entity import MinijEntity
+from .entity import MinijControlEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -427,7 +427,7 @@ def program_coordinator(
     return parent.program_controls[device_id]
 
 
-class MinijProgramControl(MinijEntity):
+class MinijProgramControl(MinijControlEntity):
     """Share device lifecycle and serialize every program/parameter command."""
 
     def __init__(

@@ -78,7 +78,7 @@ async def async_get_config_entry_diagnostics(
             "accepted is not execution confirmation"
         ),
         "local_control_gates": (
-            "No model, firmware, authorization flag or operating-state gate; "
+            "Write controls are limited to V6-XNB (minij.washer.x68); "
             "server authentication and fresh input validation remain"
         ),
     }
